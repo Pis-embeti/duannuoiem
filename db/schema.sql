@@ -1,0 +1,65 @@
+-- PostgreSQL Schema for Minimal Luxury Project Showcase
+
+CREATE TABLE IF NOT EXISTS site_project (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  project_name TEXT NOT NULL DEFAULT '[PROJECT NAME]',
+  hero_image_url TEXT,
+  hero_description TEXT NOT NULL DEFAULT '[SHORT PROJECT DESCRIPTION]',
+  project_image_url TEXT,
+  project_title TEXT NOT NULL DEFAULT '[PROJECT TITLE]',
+  project_description TEXT NOT NULL DEFAULT '[SHORT PROJECT DESCRIPTION]',
+  year TEXT NOT NULL DEFAULT '[YEAR]',
+  category TEXT NOT NULL DEFAULT '[CATEGORY]',
+  team_author TEXT NOT NULL DEFAULT '[TEAM / AUTHOR]',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id SERIAL PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  sort_order INTEGER NOT NULL UNIQUE,
+  image_url TEXT,
+  image_position TEXT NOT NULL DEFAULT 'center center',
+  title TEXT NOT NULL,
+  subtitle TEXT NOT NULL DEFAULT '',
+  description TEXT NOT NULL,
+  overview TEXT NOT NULL DEFAULT '',
+  challenge TEXT NOT NULL DEFAULT '',
+  solution TEXT NOT NULL DEFAULT '',
+  highlights JSONB NOT NULL DEFAULT '[]'::jsonb,
+  deliverables JSONB NOT NULL DEFAULT '[]'::jsonb,
+  year TEXT NOT NULL DEFAULT '2026',
+  category TEXT NOT NULL,
+  team_author TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS team_members (
+  id SERIAL PRIMARY KEY,
+  sort_order INTEGER NOT NULL UNIQUE,
+  photo_label TEXT NOT NULL,
+  photo_url TEXT,
+  name TEXT NOT NULL DEFAULT '[MEMBER NAME]',
+  role TEXT NOT NULL DEFAULT '[ROLE]',
+  description TEXT NOT NULL DEFAULT '[MEMBER DESCRIPTION]',
+  skills TEXT NOT NULL DEFAULT '[SKILLS / RESPONSIBILITY]',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS contact_info (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  description TEXT NOT NULL DEFAULT '[CONTACT DESCRIPTION]',
+  email TEXT NOT NULL DEFAULT '[EMAIL]',
+  phone TEXT NOT NULL DEFAULT '[PHONE]',
+  location TEXT NOT NULL DEFAULT '[LOCATION]',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
